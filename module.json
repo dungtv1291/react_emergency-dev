@@ -1,0 +1,12 @@
+{
+  "name": "Calendar",
+  "description": "A customizable calendar component using Day.js",
+  "packageManager": "npm",
+  "isSrcDir": true,
+  "type": "react",
+  "isRsc": false,
+  "isTsx": true,
+  "isUsingAppDir": false,
+  "styleType": "Tailwind",
+  "pathResolve": "https://raw.githubusercontent.com/lunaxislu/cli-calendar-lib/main/src/components/typescript/calendar-tw"
+}

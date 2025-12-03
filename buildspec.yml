@@ -1,0 +1,28 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 18
+    commands:
+      - n 20
+
+  pre_build:
+    commands:
+      - npm install # package.json 파일의 의존성 설치
+
+  build:
+    commands:
+      # - cp .env.dev .env # .env.dev 파일을 .env로 복사
+      - npm run build # react 앱 빌드 - `.env` 파일 강제로적용
+
+  post_build:
+    commands:
+      - echo Build completed on `date`
+      - ls -al ./dist
+      - aws s3 sync ./dist s3://em.mindheal.io
+      - aws cloudfront create-invalidation --distribution-id E2SLQPEZRR3U06 --paths  "/*"
+
+cache:
+  paths:
+    - node_modules/**/* # 빠른 빌드를 위해 node_modules 캐싱

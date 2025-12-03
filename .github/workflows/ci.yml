@@ -1,0 +1,35 @@
+# CI/CD Pipeline - Continuous Integration and Deployment pipeline
+# This pipeline runs when there are pushes or pull requests to main/dev branches
+name: CI/CD Pipeline
+
+# Trigger pipeline on push or pull request to main/dev branches
+on:
+  push:
+    branches: [ main, dev ]
+  pull_request:
+    branches: [ main, dev ]
+
+jobs:
+  # CI Job - Check and build code
+  ci:
+    runs-on: ubuntu-latest
+    
+    steps:
+    # Checkout code from repository
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    # Setup Node.js version 18 and cache npm dependencies
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+        
+    # Install dependencies from package-lock.json
+    - name: Install dependencies
+      run: npm ci
+      
+    # Build project to check for compilation errors
+    - name: Build project
+      run: npm run build

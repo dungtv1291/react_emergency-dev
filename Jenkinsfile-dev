@@ -1,0 +1,43 @@
+pipeline {
+    agent any
+
+    tools {
+        nodejs 'node18'  // Jenkins에서 설정 필요
+    }
+
+    stages {
+        stage('Prepare') {
+            steps {
+                git branch: 'dev',
+                    url: 'https://github.com/megaworks-dev/react_emergency.git',
+                    credentialsId : 'megaworks-github'
+            }
+            post {
+                success {
+                    sh 'echo "Successfully Cloned Repository"'
+                }
+                failure {
+                    sh 'echo "fail cloned repository"'
+                }
+            }
+        }
+
+        stage('Release') {
+            steps {
+                sh "docker rm -f emergency_react || true"
+                sh "docker build -t emergency_react:latest ."
+                sh "docker tag emergency_react:latest emergency_react:dev_${env.BUILD_NUMBER}"
+                sh "docker run --name emergency_react -d -e TZ=Asia/Seoul -p 37003:80 emergency_react:latest"
+            }
+            post {
+                success {
+                    echo 'success - deploying server'
+                }
+
+                failure {
+                    echo 'fail - deploying server'
+                }
+            }
+        }
+    }
+}
